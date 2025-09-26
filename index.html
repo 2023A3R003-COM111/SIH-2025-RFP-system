@@ -1,0 +1,118 @@
+<html>
+<head>
+	<title>RFP System</title>
+	<link rel="stylesheet" href="index.css">
+        <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+
+	<!-- Google Font -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
+
+	<!-- Font Awesome -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+	<!-- OpenMaps -->
+	<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+</head>
+<body>
+	<div class="top-container round-box">
+		
+		<!-- Navbar -->
+		<div class="navbar space-between flex-row">
+			<div class="flex-column">
+				<p class="title bold">RFP Dashboard</p>
+			</div>
+
+			<div class="flex-row justify-center">
+				<a class="link no-decoration orange-dim active-link" href="./index.html">Dashboard</i></a>
+				<a class="link no-decoration orange-dim" href="./pages/about.html">Sensors</i></a>
+				<a class="link no-decoration orange-dim" href="./pages/projects.html">Alearts</i></a>
+				<a class="link no-decoration orange-dim" href="./pages/projects.html">ML Insight</i></a>
+				<a class="link no-decoration orange-dim" href="./pages/projects.html">Settings</i></a>
+			</div>
+			<a class="profile link" href="">
+				<img src="" alt="Profile">
+				
+			</a>
+		</div>
+
+
+		<!-- Mainbox -->
+		<div class="mainbox flex-row">
+
+			<!-- Container Left -->
+			<div class="container">
+				<div class="sub-container">
+					<iframe class="map" src="https://www.openstreetmap.org/export/embed.html?bbox=77.1201307821892%2C31.26343994456693%2C77.1236605692528%2C31.265535472742805&amp;layer=mapnik">
+					</iframe>
+				</div>
+				<div class="flex-row space-between padding-2-tb">
+					<p class="title bold">Alearts</p>
+					<div class="buttons round-box">
+						<button class="button">Critical</button>
+						<button class="button">Warning</button>
+						<button class="button">Info</button>
+						<button class="button">Email</button>
+					</div>
+				</div>
+				<div class="alert-message round-box">
+					<p>High rainfall detected at Zone A</p>
+					<hr>
+					<p>Slope movement detected at sensor #12</p>
+					<hr>
+					<p>No selsmic anomalles in last 24hrs</p>
+				</div>
+				<div class="flex-row space-between padding-2-tb">
+					<button class="button">Send SMS</button>
+					<p>Connected sensors: 12</p>
+					<p>Last Sync: 1min ago</p>
+				</div>
+			</div>
+
+			<!-- Container Right -->
+			<div class="container-right container flex-column">
+				<div class="flex-row space-between">
+					<p class="title bold">Live Charts</p>
+					<div class="buttons round-box">
+						<button class="button">24h</button>
+						<button class="button">7d</button>
+						<button class="button">30d</button>
+					</div>
+				</div>
+					
+				<!-- Rainfall data -->
+				<div class="sub-container padding-2">
+					<p class="title">Railfall Trend</p>
+					<br>
+					<canvas id="rainfallChart"></canvas>
+				</div>
+
+				<!-- Slope Displacement data -->
+				<div class="sub-container padding-2">
+					<p class="title">Slope Trend</p>
+					<br>
+					<canvas id="slopeChart"></canvas>
+				</div>
+				
+				<!-- Seismic Activity -->
+				<div class="sub-container padding-2">
+					<p class="title">Seismic Activity</p>
+					<br>
+					<canvas id="seismicChart"></canvas>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="index.js"></script>
+
+</body>
+</html>
